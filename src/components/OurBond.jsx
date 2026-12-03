@@ -1,6 +1,6 @@
 import PremiumIcon from './PremiumIcon.jsx'
 
-const BOND_IMG = '/assets/bond.png'
+const BOND_IMG = `${import.meta.env.BASE_URL}assets/bond.png`
 
 export default function OurBond() {
   return (

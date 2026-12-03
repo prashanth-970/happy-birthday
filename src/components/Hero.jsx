@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import PremiumIcon from './PremiumIcon.jsx'
 import useIsMobile from '../hooks/useIsMobile.js'
 
-const coupleImg = '/assets/couple.png'
+const coupleImg = `${import.meta.env.BASE_URL}assets/couple.png`
 
 const STICKERS = [
   { icon: 'heart',    color: 'red',   size: 34, style: { top: '8%',    left:  '4%'  }, dur: '5.5s', delay: '0s'   },
@@ -125,7 +125,7 @@ export default function Hero() {
           }}
         >
           <img
-            src="/assets/stickers/item-heart.webp"
+            src={`${import.meta.env.BASE_URL}assets/stickers/item-heart.webp`}
             alt=""
             aria-hidden
             draggable={false}

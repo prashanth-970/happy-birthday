@@ -169,7 +169,7 @@ export default function LettersForYou() {
             aria-hidden
           >
             <img
-              src="/assets/stickers/item-heart.webp"
+              src={`${import.meta.env.BASE_URL}assets/stickers/item-heart.webp`}
               alt=""
               width={28}
               height={28}

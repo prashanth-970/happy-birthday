@@ -18,7 +18,7 @@ export default function FingerHeart() {
           style={{ animationDuration: '6s' }}
         >
           <img
-            src="/assets/finger-heart.png"
+            src={`${import.meta.env.BASE_URL}assets/finger-heart.png`}
             alt="Finger heart"
             className="block mx-auto w-full h-auto"
             draggable={false}

@@ -38,7 +38,7 @@ export default function Countdown() {
         }}
       >
         <img
-          src="/assets/stickers/item-cake.webp"
+          src={`${import.meta.env.BASE_URL}assets/stickers/item-cake.webp`}
           alt="Birthday cake"
           className="block"
           style={{

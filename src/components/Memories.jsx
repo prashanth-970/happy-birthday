@@ -2,11 +2,11 @@ import PremiumIcon from './PremiumIcon.jsx'
 
 // User can drop their own files at these paths and they'll show automatically.
 // Falls back to the couple photo if a specific memory file isn't present.
-const FALLBACK = '/assets/couple.png'
+const FALLBACK = `${import.meta.env.BASE_URL}assets/couple.png`
 
 const MEMORIES = [
   {
-    img: '/assets/couple.png',
+    img: `${import.meta.env.BASE_URL}assets/couple.png`,
     label: 'Memory 1',
     note: 'You make my heart skip a beat every single day ❤️',
     sticker: 'heart',
@@ -14,7 +14,7 @@ const MEMORIES = [
     angle: -2.5,
   },
   {
-    img: '/assets/together-bed.png',
+    img: `${import.meta.env.BASE_URL}assets/together-bed.png`,
     label: 'Memory 2',
     note: 'Every little moment with you feels like forever 🌙',
     sticker: 'flower',
@@ -22,7 +22,7 @@ const MEMORIES = [
     angle: 1.6,
   },
   {
-    img: '/assets/prashanth-solo.png',
+    img: `${import.meta.env.BASE_URL}assets/prashanth-solo.png`,
     label: 'Memory 3',
     note: 'Even mid-call, I\'m still thinking about you 📞',
     sticker: 'gift',
@@ -30,7 +30,7 @@ const MEMORIES = [
     angle: -1.2,
   },
   {
-    img: '/assets/together-couch.png',
+    img: `${import.meta.env.BASE_URL}assets/together-couch.png`,
     label: 'Memory 4',
     note: 'Being next to you is my favorite kind of quiet 🛋️',
     sticker: 'candy',
@@ -38,7 +38,7 @@ const MEMORIES = [
     angle: 2.1,
   },
   {
-    img: '/assets/bhavani-solo.png',
+    img: `${import.meta.env.BASE_URL}assets/bhavani-solo.png`,
     label: 'Memory 5',
     note: 'Your smile is my favorite view in the world 🌟',
     sticker: 'heart',
@@ -46,7 +46,7 @@ const MEMORIES = [
     angle: -1.8,
   },
   {
-    img: '/assets/together-kitchen.png',
+    img: `${import.meta.env.BASE_URL}assets/together-kitchen.png`,
     label: 'Memory 6',
     note: 'Being with you feels like coming home 🏠',
     sticker: 'mail',
