@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0407;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  background: var(--bg);
+  color: #fff;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* iOS safe-area padding so hero content doesn't hide under notches/home bar */
+@supports (padding: max(0px)) {
+  main {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Smoother scroll on Android/iOS */
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+/* Letters-for-You modal + star twinkle animations */
+@keyframes letterFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes letterScale {
+  from { opacity: 0; transform: scale(0.88) translateY(14px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50%      { opacity: 1;   transform: scale(1.2); }
+}
+@keyframes letterReveal {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to   { opacity: 1; transform: translateY(0);     filter: blur(0); }
+}
+.letter-reveal {
+  opacity: 0;
+  animation: letterReveal 0.6s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+/* ===== I Love You art ===== */
+.iLoveYou-word {
+  display: inline-block;
+  font-size: clamp(90px, 14vw, 220px);
+  line-height: 1;
+  padding: 0 8px;
+  color: transparent;
+  background: linear-gradient(180deg, #fff6d6 0%, #f3d68a 55%, #b58633 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 10px 40px rgba(233, 196, 106, 0.3);
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(8px);
+}
+.iLoveYou-word.is-in {
+  animation: iLoveYouWordIn 1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes iLoveYouWordIn {
+  0%   { opacity: 0; transform: translateY(18px); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+
+.iLoveYou-heart {
+  display: inline-block;
+  padding: 0 10px;
+  transform: scale(0);
+  opacity: 0;
+  transform-origin: center;
+  filter: drop-shadow(0 0 16px rgba(255, 75, 110, 0.65)) drop-shadow(0 6px 10px rgba(0,0,0,0.5));
+}
+.iLoveYou-heart.is-in {
+  animation: iLoveYouHeartPop 0.9s cubic-bezier(.3,1.5,.6,1) forwards,
+             iLoveYouHeartBeat 1.4s ease-in-out 1s infinite;
+}
+@keyframes iLoveYouHeartPop {
+  0%   { opacity: 0; transform: scale(0) rotate(-20deg); }
+  60%  { opacity: 1; transform: scale(1.25) rotate(8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes iLoveYouHeartBeat {
+  0%, 100% { transform: scale(1); }
+  30%      { transform: scale(1.14); }
+  60%      { transform: scale(0.96); }
+}
+
+/* Signature swash — SVG path draws itself in */
+.iLoveYou-swash {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+}
+.iLoveYou-swash.is-in {
+  animation: iLoveYouSwash 2.6s cubic-bezier(.4,0,.2,1) 2.4s forwards;
+}
+@keyframes iLoveYouSwash {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Hide default cursor for all elements on devices that have a fine pointer */
+@media (hover: hover) and (pointer: fine) {
+  html, body, a, button, input, select, textarea { cursor: none !important; }
+}
+
+/* Gold gradient text helper */
+.gold-text {
+  background: linear-gradient(180deg, #fff6d6 0%, #e9c46a 50%, #b58633 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 10px 40px rgba(233, 196, 106, 0.35);
+}
