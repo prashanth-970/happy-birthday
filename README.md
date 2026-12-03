@@ -1,4 +1,4 @@
-# Happy Birthday Bhavani 🎂
+# Happy Birthday 🎂
 
 A personal birthday gift site for Bhavani — a one-page React app with a story to scroll through.
 
