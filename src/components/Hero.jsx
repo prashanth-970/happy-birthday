@@ -148,7 +148,7 @@ export default function Hero() {
         {/* Name */}
         <h2
           className="font-script leading-none mb-6 inline-flex items-start gap-1 gold-text"
-          style={{ fontSize: 'clamp(60px, 9vw, 120px)', marginTop: '-0.05em' }}
+          style={{ fontSize: 'clamp(60px, 9vw, 120px)', marginTop: '0.18em' }}
         >
           My Love
           <span className="inline-block animate-beat" style={{ marginTop: '0.1em' }}>
