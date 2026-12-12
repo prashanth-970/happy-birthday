@@ -4,6 +4,14 @@ import useIsMobile from '../hooks/useIsMobile.js'
 
 const coupleImg = `${import.meta.env.BASE_URL}assets/couple.png`
 
+// Phones: the photo is landscape (1672×941), so "cover" would crop to one face.
+// Instead zoom to 170% and shift to 53% so the frame runs from his outer
+// shoulder (~22% across the photo) to hers (~81%). The photo is then
+// 170% × 941/1672 ≈ 96vw tall; fade its lower third into the page.
+const MOBILE_PHOTO_SIZE = '170% auto'
+const MOBILE_PHOTO_POSITION = '53% top'
+const MOBILE_PHOTO_FADE = 'linear-gradient(to bottom, #000 0, #000 62vw, transparent 96vw)'
+
 const STICKERS = [
   { icon: 'heart',    color: 'red',   size: 34, style: { top: '8%',    left:  '4%'  }, dur: '5.5s', delay: '0s'   },
   { icon: 'party',    color: 'gold',  size: 38, style: { top: '14%',   right: '9%'  }, dur: '7s',   delay: '0.4s' },
@@ -17,7 +25,9 @@ const STICKERS = [
   { icon: 'star',     color: 'gold',  size: 20, style: { bottom:'26%', right: '20%' }, dur: '5.2s', delay: '0.7s' },
 ]
 
-export default function Hero() {
+// `revealed` starts the entrance animation when the gift gate melts away (the
+// hero is already drawn behind the gate, so it must not animate any earlier).
+export default function Hero({ revealed = true }) {
   const bgRef = useRef(null)
   const overlayRef = useRef(null)
   const isMobile = useIsMobile()
@@ -55,15 +65,17 @@ export default function Hero() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden flex flex-col items-center justify-end bg-bgdark">
       {/* Couple photo — blurred and dimmed like earlier.
-          On mobile: fit to full width so BOTH faces show instead of cropping to one. */}
+          On mobile: zoomed so both people fill the width, shoulder to shoulder. */}
       <div
         ref={bgRef}
         className="absolute inset-0 will-change-transform"
         style={{
           backgroundImage: `url(${coupleImg})`,
-          backgroundSize: isMobile ? '100% auto' : 'cover',
-          backgroundPosition: 'center top',
+          backgroundSize: isMobile ? MOBILE_PHOTO_SIZE : 'cover',
+          backgroundPosition: isMobile ? MOBILE_PHOTO_POSITION : 'center top',
           backgroundRepeat: 'no-repeat',
+          WebkitMaskImage: isMobile ? MOBILE_PHOTO_FADE : undefined,
+          maskImage: isMobile ? MOBILE_PHOTO_FADE : undefined,
           filter: isMobile
             ? 'brightness(0.72) blur(1.5px) saturate(1.1)'
             : 'brightness(0.55) blur(3.5px) saturate(1.1)',
@@ -99,7 +111,7 @@ export default function Hero() {
 
       {/* Hero content — sits in the LOWER half (dark area) so it never overlaps faces */}
       <div
-        className="relative z-20 text-center px-4 md:px-5 w-full max-w-3xl animate-fade-up pb-[max(72px,10vh)] md:pb-[14vh]"
+        className={`relative z-20 text-center px-4 md:px-5 w-full max-w-3xl pb-[max(72px,10vh)] md:pb-[14vh] ${revealed ? 'animate-fade-up' : 'opacity-0'}`}
         style={{
           filter: 'drop-shadow(0 4px 22px rgba(0,0,0,0.85))',
         }}

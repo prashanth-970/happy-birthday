@@ -136,6 +136,10 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   from { opacity: 1; }
   to   { opacity: 0; visibility: hidden; }
 }
+@keyframes giftBloom {
+  0%   { opacity: 0; transform: scale(0.35); }
+  100% { opacity: 1; transform: scale(2.2); }
+}
 @keyframes giftHaloPulse {
   0%, 100% { opacity: 0.85; transform: scale(1);    }
   50%      { opacity: 1;    transform: scale(1.08); }

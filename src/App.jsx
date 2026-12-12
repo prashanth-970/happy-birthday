@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Hero from './components/Hero.jsx'
 import Countdown from './components/Countdown.jsx'
 import LoveLetter from './components/LoveLetter.jsx'
@@ -14,7 +14,10 @@ import GiftReveal from './components/GiftReveal.jsx'
 import { IconGradients } from './components/PremiumIcon.jsx'
 
 export default function App() {
+  // revealed: the gift gate has started melting away; the site is live.
+  // gateDone: the gate is fully transparent and can be removed.
   const [revealed, setRevealed] = useState(false)
+  const [gateDone, setGateDone] = useState(false)
 
   // Lock body scroll while the gate is up and disable Chrome/Safari's auto
   // scroll restoration — so reveal always lands on the Hero, not where the
@@ -31,25 +34,21 @@ export default function App() {
     }
   }, [revealed])
 
-  const handleReveal = () => {
+  const handleReveal = useCallback(() => {
     window.scrollTo(0, 0)
     setRevealed(true)
-  }
+  }, [])
+  const handleGateDone = useCallback(() => setGateDone(true), [])
 
   return (
     <>
       <IconGradients />
-      {/* Site mounts underneath the gate but stays invisible + non-interactive
-          until the gift is opened, so it's warm and ready the moment it's revealed. */}
-      <div
-        style={{
-          opacity: revealed ? 1 : 0,
-          pointerEvents: revealed ? 'auto' : 'none',
-          transition: 'opacity 0.8s ease-out',
-        }}
-      >
+      {/* The site is fully drawn from the start, hidden behind the opaque gift
+          gate. When the gift opens, the gate melts straight into it: no fade
+          to black, and no stutter from painting the page for the first time. */}
+      <div style={{ pointerEvents: revealed ? 'auto' : 'none' }}>
         <main className="relative min-h-screen bg-bgdark">
-          <Hero />
+          <Hero revealed={revealed} />
           <OurBond />
           <Countdown />
           <LoveLetter />
@@ -65,7 +64,7 @@ export default function App() {
       {/* Heart cursor is global — visible on the gift screen AND the site. */}
       <HeartCursor />
 
-      {!revealed && <GiftReveal onReveal={handleReveal} />}
+      {!gateDone && <GiftReveal onReveal={handleReveal} onDone={handleGateDone} />}
     </>
   )
 }
