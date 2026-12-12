@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Hero from './components/Hero.jsx'
 import Countdown from './components/Countdown.jsx'
 import LoveLetter from './components/LoveLetter.jsx'
@@ -15,6 +15,26 @@ import { IconGradients } from './components/PremiumIcon.jsx'
 
 export default function App() {
   const [revealed, setRevealed] = useState(false)
+
+  // Lock body scroll while the gate is up and disable Chrome/Safari's auto
+  // scroll restoration — so reveal always lands on the Hero, not where the
+  // page was scrolled to before refresh.
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+    if (!revealed) {
+      const prev = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      window.scrollTo(0, 0)
+      return () => { document.body.style.overflow = prev }
+    }
+  }, [revealed])
+
+  const handleReveal = () => {
+    window.scrollTo(0, 0)
+    setRevealed(true)
+  }
 
   return (
     <>
@@ -39,11 +59,13 @@ export default function App() {
           <Finale />
           <FingerHeart />
         </main>
-        {revealed && <HeartCursor />}
         {revealed && <Confetti />}
       </div>
 
-      {!revealed && <GiftReveal onReveal={() => setRevealed(true)} />}
+      {/* Heart cursor is global — visible on the gift screen AND the site. */}
+      <HeartCursor />
+
+      {!revealed && <GiftReveal onReveal={handleReveal} />}
     </>
   )
 }
