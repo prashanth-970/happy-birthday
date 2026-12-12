@@ -136,9 +136,10 @@ export default function Hero() {
 
         {/* Greeting */}
         <h1
-          className="font-script leading-none text-cream"
+          className="font-script text-cream"
           style={{
             fontSize: 'clamp(40px, 5.5vw, 72px)',
+            lineHeight: 1.1,
             textShadow: '0 2px 20px rgba(0,0,0,0.8), 0 0 50px rgba(233,196,106,0.3)',
           }}
         >
@@ -147,8 +148,8 @@ export default function Hero() {
 
         {/* Name */}
         <h2
-          className="font-script leading-none mb-6 inline-flex items-start gap-1 gold-text"
-          style={{ fontSize: 'clamp(60px, 9vw, 120px)', marginTop: '0.18em' }}
+          className="font-script mb-6 inline-flex items-start gap-1 gold-text"
+          style={{ fontSize: 'clamp(60px, 9vw, 120px)', lineHeight: 1.15, marginTop: '0.35em', overflow: 'visible' }}
         >
           My Love
           <span className="inline-block animate-beat" style={{ marginTop: '0.1em' }}>
