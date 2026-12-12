@@ -150,7 +150,7 @@ export default function Hero() {
           className="font-script leading-none mb-6 inline-flex items-start gap-1 gold-text"
           style={{ fontSize: 'clamp(60px, 9vw, 120px)', marginTop: '-0.05em' }}
         >
-          Bhavani
+          My Love
           <span className="inline-block animate-beat" style={{ marginTop: '0.1em' }}>
             <PremiumIcon name="heart" color="red" size={22} />
           </span>
